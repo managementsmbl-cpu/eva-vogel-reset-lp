@@ -6,7 +6,7 @@ asynchron nachlaedt und den Seitenaufbau nicht blockiert.
 
 ```
 index.html                        alles drin: Markup, Critical CSS, JS (~15 KB)
-deploy/CNAME                      reset.evavogel.com — erst nach DNS ins Root schieben
+CNAME                             reset.evavogel.com — aktiv
 robots.txt
 assets/freebie-mockup.webp        56 KB — Eva im Studio, 960x540
 assets/freebie-mockup.jpg         78 KB — Fallback fuer alte Browser

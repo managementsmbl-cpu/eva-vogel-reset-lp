@@ -1,22 +1,25 @@
-# CNAME — bewusst noch nicht aktiv
+# Erledigt — die Domain ist aktiv
 
-Solange diese Datei hier liegt, laeuft die Seite unter der GitHub-Adresse
-`https://managementsmbl-cpu.github.io/eva-vogel-reset/` und ist sofort
-anschaubar.
+Die CNAME-Datei liegt seit dem 12.09.2026 im Repo-Root, `reset.evavogel.com`
+ist die Live-Adresse. Dieser Ordner bleibt nur als Notiz.
 
-Sobald sie im Repo-Root liegt, schaltet GitHub Pages auf die eigene Domain um
-und leitet die github.io-Adresse dorthin weiter. Ist der DNS-Eintrag dann noch
-nicht gesetzt, ist die Seite fuer niemanden erreichbar.
-
-## Reihenfolge
-
-1. DNS setzen: CNAME `reset` -> `managementsmbl-cpu.github.io.`
-2. Warten, bis `dig +short reset.evavogel.com` eine github.io-Adresse liefert
-3. Erst dann:
+## Falls die Domain jemals wieder abgeschaltet werden muss
 
 ```bash
-git mv deploy/CNAME CNAME && git commit -m "Custom Domain aktivieren" && git push
+git mv CNAME deploy/CNAME && git commit -m "Custom Domain deaktivieren" && git push
 ```
 
-4. Repo -> Settings -> Pages -> "Enforce HTTPS" anhaken, sobald das
-   Zertifikat ausgestellt ist (dauert 5-20 Minuten)
+Danach laeuft die Seite wieder unter
+`https://managementsmbl-cpu.github.io/eva-vogel-reset-lp/`.
+
+## Der DNS-Eintrag bei GoDaddy
+
+| Typ | Name | Wert |
+|---|---|---|
+| CNAME | `reset` | `managementsmbl-cpu.github.io` |
+
+Gegenprobe, ohne Cache:
+
+```bash
+dig +short CNAME reset.evavogel.com @ns77.domaincontrol.com
+```
