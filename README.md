@@ -1,5 +1,7 @@
 # reset.evavogel.com — Audition Nerves Reset Landingpage
 
+**Live seit 12.09.2026: https://reset.evavogel.com**
+
 Eine einzelne statische Seite mit genau einem Ziel: E-Mail-Eintragung.
 Kein Framework, kein Build. Einzige Fremddomain ist der Meta Pixel, der
 asynchron nachlaedt und den Seitenaufbau nicht blockiert.
