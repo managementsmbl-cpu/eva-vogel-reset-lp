@@ -377,7 +377,11 @@ a{color:inherit;text-decoration:underline;text-underline-offset:2px}
      =========================================================== */
   var CONFIG = {
     workerUrl:   "https://eva-reset-optin.smblmedia.workers.dev",
-    redirectUrl: "https://evavogel.com/your-reset",
+    // ?optin=1 markiert den Weg ueber das Formular. Die Meta-Conversion
+    // "Lead - Opt-in your-reset" zaehlte jeden Aufruf von /your-reset, also auch
+    // Klicks aus der Mail und jedes Neuladen. Mit dem Parameter laesst sich eine
+    // Conversion bauen, die nur echte Anmeldungen zaehlt.
+    redirectUrl: "https://evavogel.com/your-reset?optin=1",
     timeoutMs:   12000
   };
 
