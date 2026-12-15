@@ -62,15 +62,33 @@ export default {
       return json({ error: "Please check your email address." }, 400, cors);
     }
 
-    const segmentIds = (env.FLODESK_SEGMENT_IDS || env.FLODESK_SEGMENT_ID || "")
-      .split(",")
-      .map((id) => id.trim())
-      .filter(Boolean);
+    // Optionale Handynummer (nur Masterclass): nur mit Häkchen speichern, sonst
+    // verwerfen. Format international (+49…), 00 wird zu +.
+    let phone = String(body.phone || "").replace(/[\s().\-\/]/g, "").slice(0, 20);
+    if (phone.startsWith("00")) phone = "+" + phone.slice(2);
+    const phoneOk = body.phone_ok === true && /^\+[1-9]\d{6,14}$/.test(phone);
 
-    const workflowIds = (env.FLODESK_WORKFLOW_IDS || "")
-      .split(",")
-      .map((id) => id.trim())
-      .filter(Boolean);
+    const list = (v) => String(v || "").split(",").map((id) => id.trim()).filter(Boolean);
+
+    let segmentIds = list(env.FLODESK_SEGMENT_IDS || env.FLODESK_SEGMENT_ID);
+    let workflowIds = list(env.FLODESK_WORKFLOW_IDS);
+
+    // ---- Masterclass-Anmeldung (reset.evavogel.com/masterclass/) ------------
+    // Gleicher Worker, eigener Weg: Segment je Termin (löst die Erinnerungs-Mails
+    // aus, die als geplante Broadcasts an dieses Segment gehen) + Bestätigungs-
+    // Workflow je Termin. Freebie-Segmente/Workflow werden hier NICHT gesetzt.
+    if (body.kind === "masterclass") {
+      const session = String(body.session || "");
+      const mcSegments = parseMap(env.MC_SEGMENTS);      // {"sun":"<id>","mon12":"<id>","mon17":"<id>","mon":"<id>","tue12":"<id>","tue17":"<id>","tue20":"<id>"} (7 Termine, mc.js)
+      const mcWorkflows = parseMap(env.MC_WORKFLOWS);    // {"sun":"<id>","mon12":"<id>","mon17":"<id>","mon":"<id>","tue12":"<id>","tue17":"<id>","tue20":"<id>"} (7 Termine, mc.js)
+      if (!mcSegments[session]) return json({ error: "Please pick a time." }, 400, cors);
+      segmentIds = [mcSegments[session], ...list(env.MC_EXTRA_SEGMENT_IDS)];
+      // Eigene Werbe-Einwilligung (Checkbox, Entscheidung 15.12., Kopplungsverbot). Ohne Haken kommt
+      // der Kontakt zusätzlich ins Segment „MC No offers“, das die Angebots-Mails F2–F5 ausschließen.
+      // (Flodesk kann beim Versand nur ausschließen, nicht schneiden, darum das Minus-Segment.)
+      if (body.news_ok !== true && env.MC_NO_OFFERS_SEGMENT_ID) segmentIds.push(String(env.MC_NO_OFFERS_SEGMENT_ID).trim());
+      workflowIds = mcWorkflows[session] ? [mcWorkflows[session]] : [];
+    }
 
     if (!env.FLODESK_API_KEY || segmentIds.length === 0) {
       return json({ error: "Server not configured" }, 500, cors);
@@ -94,6 +112,7 @@ export default {
           // Optionale Zusatzfelder — nur senden, wenn sie in Flodesk als
           // Custom Field existieren, sonst lehnt die API sie ab:
           // custom_fields: { source: "reset-landing" },
+          ...phoneFields(body.kind === "masterclass" && phoneOk ? phone : "", env),
         }),
       });
 
@@ -172,11 +191,32 @@ export default {
   },
 };
 
+// Handynummer + Einwilligung als Flodesk-Custom-Fields. Nur aktiv, wenn Eva die
+// Felder angelegt hat und ihre Keys in wrangler.toml stehen (MC_PHONE_FIELD,
+// MC_PHONE_CONSENT_FIELD). Sonst wird die Nummer nicht gespeichert.
+function phoneFields(phone, env) {
+  if (!phone || !env.MC_PHONE_FIELD) return {};
+  const cf = { [env.MC_PHONE_FIELD]: phone };
+  if (env.MC_PHONE_CONSENT_FIELD) {
+    cf[env.MC_PHONE_CONSENT_FIELD] = new Date().toISOString().slice(0, 10) + " WhatsApp/Anruf, Checkbox v1";
+  }
+  return { custom_fields: cf };
+}
+
 function json(data, status, cors) {
   return new Response(JSON.stringify(data), {
     status,
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors },
   });
+}
+
+function parseMap(v) {
+  try {
+    const m = JSON.parse(v || "{}");
+    return m && typeof m === "object" ? m : {};
+  } catch {
+    return {};
+  }
 }
 
 async function safeText(res) {

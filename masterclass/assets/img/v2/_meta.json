@@ -1,0 +1,388 @@
+{
+ "hero_m": {
+  "src": "GNZ-149©ChrisGonz.jpg",
+  "ratio": 0.6667,
+  "files": [
+   {
+    "w": 720,
+    "h": 1080,
+    "jpg": "hero_m-720.jpg",
+    "webp": "hero_m-720.webp",
+    "kb_jpg": 167,
+    "kb_webp": 68
+   },
+   {
+    "w": 1080,
+    "h": 1620,
+    "jpg": "hero_m-1080.jpg",
+    "webp": "hero_m-1080.webp",
+    "kb_jpg": 337,
+    "kb_webp": 132
+   },
+   {
+    "w": 1440,
+    "h": 2160,
+    "jpg": "hero_m-1440.jpg",
+    "webp": "hero_m-1440.webp",
+    "kb_jpg": 546,
+    "kb_webp": 200
+   }
+  ]
+ },
+ "hero_d": {
+  "src": "GNZ-077©ChrisGonz.jpg",
+  "ratio": 1.5,
+  "files": [
+   {
+    "w": 1280,
+    "h": 853,
+    "jpg": "hero_d-1280.jpg",
+    "webp": "hero_d-1280.webp",
+    "kb_jpg": 183,
+    "kb_webp": 67
+   },
+   {
+    "w": 1920,
+    "h": 1280,
+    "jpg": "hero_d-1920.jpg",
+    "webp": "hero_d-1920.webp",
+    "kb_jpg": 399,
+    "kb_webp": 148
+   },
+   {
+    "w": 2560,
+    "h": 1707,
+    "jpg": "hero_d-2560.jpg",
+    "webp": "hero_d-2560.webp",
+    "kb_jpg": 629,
+    "kb_webp": 211
+   }
+  ]
+ },
+ "og": {
+  "src": "GNZ-077©ChrisGonz.jpg",
+  "ratio": 1.9116,
+  "files": [
+   {
+    "w": 1200,
+    "h": 628,
+    "jpg": "og-1200.jpg",
+    "webp": "og-1200.webp",
+    "kb_jpg": 131,
+    "kb_webp": 46
+   }
+  ]
+ },
+ "stage_concert": {
+  "src": "fotos_88a72c93-5ad8-4f38-874d-f63525dd4881.JPG",
+  "ratio": 0.75,
+  "files": [
+   {
+    "w": 600,
+    "h": 800,
+    "jpg": "stage_concert-600.jpg",
+    "webp": "stage_concert-600.webp",
+    "kb_jpg": 178,
+    "kb_webp": 75
+   },
+   {
+    "w": 900,
+    "h": 1200,
+    "jpg": "stage_concert-900.jpg",
+    "webp": "stage_concert-900.webp",
+    "kb_jpg": 302,
+    "kb_webp": 111
+   },
+   {
+    "w": 1200,
+    "h": 1600,
+    "jpg": "stage_concert-1200.jpg",
+    "webp": "stage_concert-1200.webp",
+    "kb_jpg": 354,
+    "kb_webp": 162
+   }
+  ]
+ },
+ "stage_elphi": {
+  "src": "fotos_IMG_0097.JPG",
+  "ratio": 0.75,
+  "files": [
+   {
+    "w": 600,
+    "h": 800,
+    "jpg": "stage_elphi-600.jpg",
+    "webp": "stage_elphi-600.webp",
+    "kb_jpg": 189,
+    "kb_webp": 84
+   },
+   {
+    "w": 900,
+    "h": 1200,
+    "jpg": "stage_elphi-900.jpg",
+    "webp": "stage_elphi-900.webp",
+    "kb_jpg": 351,
+    "kb_webp": 144
+   },
+   {
+    "w": 1200,
+    "h": 1600,
+    "jpg": "stage_elphi-1200.jpg",
+    "webp": "stage_elphi-1200.webp",
+    "kb_jpg": 559,
+    "kb_webp": 217
+   }
+  ]
+ },
+ "stage_scala": {
+  "src": "web/scala_2400.jpg",
+  "ratio": 0.75,
+  "files": [
+   {
+    "w": 600,
+    "h": 800,
+    "jpg": "stage_scala-600.jpg",
+    "webp": "stage_scala-600.webp",
+    "kb_jpg": 153,
+    "kb_webp": 54
+   },
+   {
+    "w": 900,
+    "h": 1200,
+    "jpg": "stage_scala-900.jpg",
+    "webp": "stage_scala-900.webp",
+    "kb_jpg": 283,
+    "kb_webp": 88
+   },
+   {
+    "w": 1200,
+    "h": 1600,
+    "jpg": "stage_scala-1200.jpg",
+    "webp": "stage_scala-1200.webp",
+    "kb_jpg": 444,
+    "kb_webp": 129
+   }
+  ]
+ },
+ "stage_curtain": {
+  "src": "fotos_26bcee11-0e7c-4941-9c64-a9f190ae8d9c.JPG",
+  "ratio": 0.8889,
+  "files": [
+   {
+    "w": 600,
+    "h": 675,
+    "jpg": "stage_curtain-600.jpg",
+    "webp": "stage_curtain-600.webp",
+    "kb_jpg": 129,
+    "kb_webp": 50
+   }
+  ]
+ },
+ "panic": {
+  "src": "GNZ-622©ChrisGonz.jpg",
+  "ratio": 0.7143,
+  "files": [
+   {
+    "w": 500,
+    "h": 700,
+    "jpg": "panic-500.jpg",
+    "webp": "panic-500.webp",
+    "kb_jpg": 58,
+    "kb_webp": 16
+   },
+   {
+    "w": 800,
+    "h": 1120,
+    "jpg": "panic-800.jpg",
+    "webp": "panic-800.webp",
+    "kb_jpg": 119,
+    "kb_webp": 31
+   },
+   {
+    "w": 1100,
+    "h": 1540,
+    "jpg": "panic-1100.jpg",
+    "webp": "panic-1100.webp",
+    "kb_jpg": 204,
+    "kb_webp": 48
+   }
+  ]
+ },
+ "presence": {
+  "src": "Eva Vogel©ChrisGonz.jpg",
+  "ratio": 0.7143,
+  "files": [
+   {
+    "w": 500,
+    "h": 700,
+    "jpg": "presence-500.jpg",
+    "webp": "presence-500.webp",
+    "kb_jpg": 52,
+    "kb_webp": 13
+   },
+   {
+    "w": 800,
+    "h": 1120,
+    "jpg": "presence-800.jpg",
+    "webp": "presence-800.webp",
+    "kb_jpg": 107,
+    "kb_webp": 25
+   },
+   {
+    "w": 1100,
+    "h": 1540,
+    "jpg": "presence-1100.jpg",
+    "webp": "presence-1100.webp",
+    "kb_jpg": 187,
+    "kb_webp": 42
+   }
+  ]
+ },
+ "story": {
+  "src": "GNZ-383©ChrisGonz.jpg",
+  "ratio": 0.7142,
+  "files": [
+   {
+    "w": 700,
+    "h": 980,
+    "jpg": "story-700.jpg",
+    "webp": "story-700.webp",
+    "kb_jpg": 122,
+    "kb_webp": 38
+   },
+   {
+    "w": 1000,
+    "h": 1400,
+    "jpg": "story-1000.jpg",
+    "webp": "story-1000.webp",
+    "kb_jpg": 213,
+    "kb_webp": 61
+   },
+   {
+    "w": 1400,
+    "h": 1960,
+    "jpg": "story-1400.jpg",
+    "webp": "story-1400.webp",
+    "kb_jpg": 381,
+    "kb_webp": 102
+   }
+  ]
+ },
+ "learn_d": {
+  "src": "GNZ-370©ChrisGonz.jpg",
+  "ratio": 1.7858,
+  "files": [
+   {
+    "w": 1400,
+    "h": 784,
+    "jpg": "learn_d-1400.jpg",
+    "webp": "learn_d-1400.webp",
+    "kb_jpg": 224,
+    "kb_webp": 66
+   },
+   {
+    "w": 2000,
+    "h": 1120,
+    "jpg": "learn_d-2000.jpg",
+    "webp": "learn_d-2000.webp",
+    "kb_jpg": 426,
+    "kb_webp": 112
+   }
+  ]
+ },
+ "learn_m": {
+  "src": "GNZ-370©ChrisGonz.jpg",
+  "ratio": 0.7143,
+  "files": [
+   {
+    "w": 800,
+    "h": 1120,
+    "jpg": "learn_m-800.jpg",
+    "webp": "learn_m-800.webp",
+    "kb_jpg": 152,
+    "kb_webp": 47
+   },
+   {
+    "w": 1200,
+    "h": 1680,
+    "jpg": "learn_m-1200.jpg",
+    "webp": "learn_m-1200.webp",
+    "kb_jpg": 307,
+    "kb_webp": 89
+   }
+  ]
+ },
+ "host": {
+  "src": "GNZ-721-quer©ChrisGonz.jpg",
+  "ratio": 1.5,
+  "files": [
+   {
+    "w": 800,
+    "h": 533,
+    "jpg": "host-800.jpg",
+    "webp": "host-800.webp",
+    "kb_jpg": 57,
+    "kb_webp": 16
+   },
+   {
+    "w": 1200,
+    "h": 800,
+    "jpg": "host-1200.jpg",
+    "webp": "host-1200.webp",
+    "kb_jpg": 105,
+    "kb_webp": 30
+   },
+   {
+    "w": 1600,
+    "h": 1067,
+    "jpg": "host-1600.jpg",
+    "webp": "host-1600.webp",
+    "kb_jpg": 162,
+    "kb_webp": 42
+   }
+  ]
+ },
+ "final_d": {
+  "src": "GNZ-101©ChrisGonz.jpg",
+  "ratio": 1.5874,
+  "files": [
+   {
+    "w": 1400,
+    "h": 882,
+    "jpg": "final_d-1400.jpg",
+    "webp": "final_d-1400.webp",
+    "kb_jpg": 204,
+    "kb_webp": 66
+   },
+   {
+    "w": 2000,
+    "h": 1260,
+    "jpg": "final_d-2000.jpg",
+    "webp": "final_d-2000.webp",
+    "kb_jpg": 376,
+    "kb_webp": 108
+   }
+  ]
+ },
+ "final_m": {
+  "src": "GNZ-101©ChrisGonz.jpg",
+  "ratio": 0.7143,
+  "files": [
+   {
+    "w": 800,
+    "h": 1120,
+    "jpg": "final_m-800.jpg",
+    "webp": "final_m-800.webp",
+    "kb_jpg": 173,
+    "kb_webp": 67
+   },
+   {
+    "w": 1200,
+    "h": 1680,
+    "jpg": "final_m-1200.jpg",
+    "webp": "final_m-1200.webp",
+    "kb_jpg": 354,
+    "kb_webp": 131
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Add to calendar · Holiday Masterclass with Eva Vogel</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234A0F22'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F7F4EE' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../mc.css">
+<script src="../mc.js"></script>
+</head>
+<body>
+<!-- Ziel des „Add to calendar“-Buttons in den Flodesk-Mails (Flodesk hat keinen
+     eigenen Kalender-Block). Link: /masterclass/calendar/?s=<id> (7 Termine, siehe mc.js) -->
+<main class="wrap">
+  <div class="banner">Holiday masterclass with Eva Vogel</div>
+  <h1 id="h1">Save the date</h1>
+  <p class="sub" id="sub"></p>
+  <div class="cal" id="cal"></div>
+  <p class="cd-label">Starts in</p>
+  <div class="cd" id="cd"></div>
+  <p class="note">The join link is inside the calendar entry. You'll also get a reminder email on the day.</p>
+  <footer>
+    <span class="name">Eva Vogel · International Mezzosoprano</span><br>
+    <a href="https://evavogel.com/impressum" target="_blank" rel="noopener">Impressum</a> ·
+    <a href="https://evavogel.com/legal" target="_blank" rel="noopener">Datenschutz</a>
+  </footer>
+</main>
+<script>
+(function(){
+  var MC = window.MC, $ = MC.$, s = MC.session(MC.param("s")) || MC.sessions.sun, local = MC.localLine(s);
+  $("h1").textContent = s.label + " · " + s.berlin;
+  $("sub").textContent = local || "Pick your calendar:";
+  MC.renderCalendar($("cal"), s, "../cal/");
+  MC.countdown($("cd"), s.start, function(){ location.href = "../live/?s=" + s.id; });
+})();
+</script>
+</body>
+</html>

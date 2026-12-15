@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You're in · Holiday Masterclass with Eva Vogel</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234A0F22'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F7F4EE' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../mc.css">
+<!-- CompleteRegistration nur nach echtem Formular-Absenden (reg=1, kein Demo),
+     nicht bei Klicks aus der Mail (1-Klick-Anmeldung über Flodesk) und nicht beim Neuladen. -->
+<script>
+if (location.hostname === "reset.evavogel.com") {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','27045961755077839');fbq('track','PageView');
+var q = new URLSearchParams(location.search), key = "mc_reg_tracked";
+if (q.get("reg") === "1" && !q.get("demo") && !sessionStorage.getItem(key)) {
+  fbq('track','CompleteRegistration',{content_name:'holiday_masterclass_' + (q.get("s")||"")});
+  sessionStorage.setItem(key, "1");
+}
+}
+</script>
+<script src="../mc.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="banner" id="banner">You're registered</div>
+
+  <p class="eyebrow">Free holiday masterclass</p>
+  <h1 id="h1">You're in! Three quick things so you don't miss it.</h1>
+  <p class="sub" id="when"></p>
+
+  <!-- Library B2 / Aaron: Bestätigungsseite = größter Hebel. Kurzes Video von Eva,
+       das die nächsten Schritte erklärt (60 s, beim Masterclass-Dreh mit aufnehmen). -->
+  <div class="video video--portrait" id="video"><video src="../assets/video/eva_youre_in.mp4" poster="../assets/video/eva_youre_in.jpg" controls playsinline preload="metadata" aria-label="A short message from Eva"></video></div>
+
+  <ol class="steps">
+    <li>
+      <h3>Put it in your calendar now</h3>
+      <p>One tap, and your phone reminds you. The join link is in the calendar entry.</p>
+      <div class="cal" id="cal"></div>
+    </li>
+    <li>
+      <h3>Find my email</h3>
+      <p>It's on its way with the subject <b>"You're in: the masterclass"</b>. Not there in 5 minutes? Check Promotions or Spam and move it to your main inbox, so the reminders reach you.</p>
+    </li>
+    <li>
+      <h3>Hit reply and tell me one thing</h3>
+      <p>When is your next audition, and what happens to your voice when you're nervous? I read every answer myself.</p>
+    </li>
+  </ol>
+
+  <p class="cd-label">Your masterclass starts in</p>
+  <div class="cd" id="cd"></div>
+
+  <p class="note">Wrong time? There are seven times between December 20 and 22. Just come back to <a href="../">the registration page</a> and pick another one.</p>
+
+  <footer>
+    <span class="name">Eva Vogel · International Mezzosoprano</span><br>
+    <a href="https://evavogel.com/impressum" target="_blank" rel="noopener">Impressum</a> ·
+    <a href="https://evavogel.com/legal" target="_blank" rel="noopener">Datenschutz</a><br>
+    © <span id="yr">2026</span> Eva Vogel. All rights reserved.
+  </footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var MC = window.MC, $ = MC.$, s = MC.session(MC.param("s")) || MC.session("sun");
+  MC.year();
+  var name = ""; try { name = sessionStorage.getItem("mc_name") || ""; } catch(e){}
+  if (name) $("h1").textContent = "You're in, " + name + "! Three quick things so you don't miss it.";
+  var local = MC.localLine(s);
+  $("when").innerHTML = "<b>" + s.label + " · " + s.berlin + "</b>" + (local ? "<br>" + local : "") +
+    (s.chat ? "<br>Eva is in the chat during this session." : "");
+  $("banner").textContent = "You're registered · " + s.label;
+  MC.renderCalendar($("cal"), s, "../cal/");
+  MC.countdown($("cd"), s.start, function(){ location.href = "../live/?s=" + s.id; });
+})();
+</script>
+</body>
+</html>

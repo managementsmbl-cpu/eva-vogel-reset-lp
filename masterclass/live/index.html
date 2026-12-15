@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masterclass room · Eva Vogel</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234A0F22'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F7F4EE' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../mc.css">
+<script src="../mc.js"></script>
+</head>
+<body>
+<!-- Ein Link für alle Mails und Kalendereinträge: /masterclass/live/?s=<id> (sun, mon12, mon17, mon, tue12, tue17, tue20)
+     Chat-Sätze nur bei Terminen mit chat:true (So 19:00, Mo 20:00 Berlin).
+     Die Seite entscheidet nach Uhrzeit, was zu sehen ist:
+       vor Start            -> Countdown + Kalender, ab roomOpensMin Minuten vorher der Raum-Button
+       während              -> großer Raum-Button
+       nach Ende bis Frist  -> Replay + Angebot (sobald Links in mc.js stehen)
+       nach der Frist       -> ehrlich geschlossen
+     Plattform wechseln (WebinarGeek <-> YouTube) = nur room/replayUrl in mc.js ändern. -->
+<main class="wrap">
+  <div class="banner" id="banner">Holiday masterclass with Eva Vogel</div>
+  <p class="eyebrow" id="eyebrow">Masterclass</p>
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="cd" id="cd"></div>
+  <div id="action"></div>
+  <div id="calwrap" hidden>
+    <h2>Add it to your calendar</h2>
+    <div class="cal" id="cal"></div>
+  </div>
+  <p class="note" id="tips" hidden><b>Before we start:</b> grab a glass of water, find a quiet spot and use headphones if you can. We'll do one exercise together, so give yourself a little space to move and breathe. <span id="tipQ"></span></p>
+  <footer>
+    <span class="name">Eva Vogel · International Mezzosoprano</span><br>
+    <a href="https://evavogel.com/impressum" target="_blank" rel="noopener">Impressum</a> ·
+    <a href="https://evavogel.com/legal" target="_blank" rel="noopener">Datenschutz</a><br>
+    © <span id="yr">2026</span> Eva Vogel. All rights reserved.
+  </footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var MC = window.MC, $ = MC.$;
+  MC.year();
+  var s = MC.session(MC.param("s"));
+  if (!s) { // kein Termin im Link: nächsten, der noch nicht vorbei ist, sonst den letzten
+    var t = Date.now();
+    for (var i = 0; i < MC.order.length && !s; i++) {
+      if (MC.endOf(MC.session(MC.order[i])).getTime() > t) s = MC.session(MC.order[i]);
+    }
+    s = s || MC.session(MC.order[MC.order.length - 1]);
+  }
+  $("tipQ").textContent = s.chat ? "Questions? Write them in the chat, I'm there the whole time."
+                                 : "Questions? Reply to my email afterwards, I read every one myself.";
+  var start = MC.startOf(s).getTime(), end = MC.endOf(s).getTime(),
+      opens = start - MC.roomOpensMin * 60000, deadline = new Date(MC.deadline).getTime(),
+      offerAt = start + MC.offerFromMin * 60000;
+
+  function btn(href, text){ return href
+      ? '<a class="cta" href="' + href + '">' + text + '</a>'
+      : '<p class="note">The link to the room appears here shortly before the start. Keep this page open, it updates by itself.</p>'; }
+
+  var timer = null;
+  function render(){
+    clearTimeout(timer);
+    var now = Date.now(), local = MC.localLine(s), cd = $("cd");
+    cd._cdGen = (cd._cdGen || 0) + 1;          // laufenden Countdown stoppen
+    cd.innerHTML = ""; $("calwrap").hidden = true; $("tips").hidden = true;
+
+    if (now < opens) {
+      $("h1").textContent = s.label + " · " + s.berlin;
+      $("sub").innerHTML = (local ? local + "<br>" : "") + "The room opens " + MC.roomOpensMin + " minutes before the start.";
+      MC.countdown($("cd"), s.start, render);
+      $("action").innerHTML = "";
+      $("calwrap").hidden = false; MC.renderCalendar($("cal"), s, "../cal/");
+      timer = setTimeout(render, Math.max(1000, opens - now));
+    } else if (now < end) {
+      $("eyebrow").textContent = now < start ? "Starting soon" : "On now";
+      $("h1").textContent = now < start ? "The room is open. Come on in."
+        : (s.chat ? "The masterclass is on. I'm in the chat." : "The masterclass is on. Come on in.");
+      $("sub").textContent = now < start ? "We start at " + MC.localTime(s) + " your time."
+        : (s.chat ? "Jump in, it's not too late. Say hi in the chat so I know you're here." : "Jump in, it's not too late.");
+      if (now < start) MC.countdown($("cd"), s.start, render);
+      // ab Minute offerFromMin den Angebots-Link schon während des Termins zeigen (Tim 07.12.: Bild fiel beim Pitch aus)
+      var offer = (now >= offerAt && MC.offerUrl)
+        ? '<p style="text-align:center;margin:.9rem 0 0"><a class="cta" href="' + MC.offerLink(s.id) + '" target="_blank" rel="noopener">See the holiday offer for VOYA</a></p>' : "";
+      var room = MC.roomOf(s);
+      $("action").innerHTML = (MC.fallbackUrl ? '<p class="note" style="text-align:center">We had a technical problem with the room, sorry. Here is the full masterclass to watch right away.</p>' : "") +
+        btn(room, MC.fallbackUrl ? "Watch the masterclass" : "Enter the masterclass room") + offer +
+        (room && now >= start && !MC.fallbackUrl ? '<p class="note" style="text-align:center">No picture or sound? Reload this page and click the button again.</p>' : "");
+      $("tips").hidden = false;
+      timer = setTimeout(render, Math.max(1000, (now < offerAt ? offerAt : end) - now));
+    } else if (now < deadline) {
+      $("eyebrow").textContent = "Replay";
+      $("h1").textContent = "Missed it, or want to watch again?";
+      $("sub").textContent = "The replay is open until Wednesday, December 23 at 11:59 pm Berlin time. After that it comes down.";
+      MC.countdown($("cd"), MC.deadline, render);
+      $("action").innerHTML = (MC.replayLink() ? '<a class="cta" href="' + MC.replayLink() + '">Watch the replay</a>' : '<p class="note">The replay link appears here shortly after your session.</p>') +
+        (MC.offerUrl ? '<p style="text-align:center;margin:.9rem 0 0"><a href="' + MC.offerLink("replay") + '">See the holiday offer for VOYA</a></p>' : "");
+      timer = setTimeout(render, Math.max(1000, deadline - now));
+    } else {
+      $("eyebrow").textContent = "Closed";
+      $("h1").textContent = "The holiday masterclass has ended.";
+      $("sub").textContent = "Thank you for being part of it. The replay and the holiday price are no longer available.";
+      $("action").innerHTML = '<a class="cta" href="https://reset.evavogel.com/">Get my free Audition Nerves Reset</a>';
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
