@@ -37,10 +37,10 @@ MC_EXTRA_SEGMENT_IDS = "6b2097cd3d4bd343f229bc02"
 # Segment „MC No offers“: bekommt jeder OHNE Haken bei „Also send me Eva's letters …“ (eigene
 # Werbe-Einwilligung, Entscheidung 15.12.). F2–F5 schließen dieses Segment aus. Leer = Haken wird ignoriert.
 MC_NO_OFFERS_SEGMENT_ID = "6b2097ed7f70394603722853"
-# Optionale Handynummer: Keys der Flodesk-Custom-Fields (Eva legt sie an,
+# Optionale Handynummer: Keys der Flodesk-Custom-Fields (Jan hat sie am 15.12. angelegt,
 # Audience -> Custom fields). Leer = Nummer wird verworfen, Anmeldung läuft normal.
-MC_PHONE_FIELD = ""
-MC_PHONE_CONSENT_FIELD = ""
+MC_PHONE_FIELD = "mcphone"
+MC_PHONE_CONSENT_FIELD = "mcconsent"
 
 # Komma-Liste der Origins, die posten duerfen. Leer lassen = alle erlaubt.
 # Bewusst nur https: Auf http wuerde das Formular unverschluesselt uebertragen.

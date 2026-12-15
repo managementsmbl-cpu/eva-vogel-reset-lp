@@ -50,7 +50,7 @@ window.MC = {
   /* Freiwilliges WhatsApp-Feld im Formular (Entscheidung B4, Check 10.12.): aus, solange die
      Flodesk-Felder MC_PHONE_FIELD/MC_PHONE_CONSENT_FIELD fehlen (sonst verwirft der Worker die Nummer,
      obwohl die Person zugestimmt hat) und Eva niemandem per WhatsApp schreibt. true = Feld zeigen. */
-  whatsapp:    false,
+  whatsapp:    true,   // 15.12.: an (Jan, Eva einverstanden), Flodesk-Felder mcphone + mcconsent, Worker bae1161a
   offerUrl:    "https://reset.evavogel.com/masterclass/offer/",   // neue VOYA-Seite mit Weihnachtspreis
   deadline:    "2026-12-23T22:59:00Z",    // Mi 23.12. 23:59 Berlin: danach Replay + Angebot weg
 

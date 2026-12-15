@@ -198,7 +198,7 @@ function phoneFields(phone, env) {
   if (!phone || !env.MC_PHONE_FIELD) return {};
   const cf = { [env.MC_PHONE_FIELD]: phone };
   if (env.MC_PHONE_CONSENT_FIELD) {
-    cf[env.MC_PHONE_CONSENT_FIELD] = new Date().toISOString().slice(0, 10) + " WhatsApp/Anruf, Checkbox v1";
+    cf[env.MC_PHONE_CONSENT_FIELD] = new Date().toISOString().slice(0, 10) + " Anruf/WhatsApp durch Eva oder Team, Checkbox v2";
   }
   return { custom_fields: cf };
 }
