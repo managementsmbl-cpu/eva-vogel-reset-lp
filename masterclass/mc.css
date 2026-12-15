@@ -446,3 +446,22 @@ footer{line-height:1.8}
   .cta.sticky-cta:hover{transform:none}
   .cta.sticky-cta:not(.on):hover{transform:translateY(170%)}
 }
+
+/* 15.12. (Jan): Handy = Termine ohne Scrollen sichtbar, „Free“ als eigenes Abzeichen.
+   Foto kürzer, Karte rutscht hoch, Countdown wandert unter den Button. Desktop unverändert. */
+.free-badge{display:inline-block;margin:0 .55rem 0 0;padding:.3rem .68rem .28rem;border-radius:999px;background:var(--bordeaux);color:#fff;
+  font-size:.86rem;letter-spacing:.14em;line-height:1;vertical-align:.06em;box-shadow:0 6px 14px -8px rgba(74,15,34,.85)}
+@media (max-width:899px){
+  .hero-photo{height:min(40svh,22rem)}
+  .hero-photo img{object-position:62% 12%}
+  .hero-cap{bottom:4.1rem}
+  .reg-card{display:flex;flex-direction:column;margin-top:-3.2rem;padding-top:1.15rem}
+  .reg-card .eyebrow{order:1;margin-bottom:.7rem}
+  .reg-card h1{order:2;font-size:clamp(1.5rem,6.5vw,2.2rem);margin-bottom:.5rem}
+  .reg-card .sub{order:3;font-size:.94rem;line-height:1.45;margin-bottom:.85rem}
+  .reg-card form{order:4}
+  .reg-card .cd-label{order:5;margin-top:1.2rem}
+  .reg-card .cd{order:6;margin-bottom:0}
+}
+.nw{white-space:nowrap}
+@media (max-width:899px){.reg-card .eyebrow{letter-spacing:.09em}}
