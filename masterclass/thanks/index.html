@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcome to VOYA · Eva Vogel</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234A0F22'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F7F4EE' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../mc.css">
+<!--
+  Danke-Seite nach Stripe-Zahlung (Check 10.12.2026, lokal, nicht live). Ziel: Kauf-Event je Termin/Anzeige in Meta.
+
+  EVA in Stripe (je Weihnachts-Link ca. 2 Min.): Payment Link bearbeiten → „After payment“ / „Nach der Zahlung“ →
+  „Don't show confirmation page“ → „Redirect customers to your website“:
+    VOYA 297 €, eine Zahlung  → https://reset.evavogel.com/masterclass/thanks/?p=full&session_id={CHECKOUT_SESSION_ID}
+    VOYA 3 × 99 €             → https://reset.evavogel.com/masterclass/thanks/?p=plan&session_id={CHECKOUT_SESSION_ID}
+  {CHECKOUT_SESSION_ID} genau so stehen lassen, Stripe setzt die Zahlungs-ID ein.
+  VIP-Links (…3K02/…3K03) NICHT umstellen: sie hängen auch an evavogel.com/voya (dort wäre die Seite falsch).
+  Vorher Eva fragen, was auf ihrer jetzigen Stripe-Bestätigung steht (Zugang zur App) und ob das hier ergänzt werden muss.
+
+  Pixel: Purchase nur auf der echten Domain, nur mit echter Stripe-ID (cs_live_…), einmal pro Zahlung (localStorage + eventID).
+  Generalprobe/Test: session_id=cs_test_… sendet nur das Test-Event „PurchaseTest“, verfälscht also keine Käufe.
+  Werte: Raten mit Gesamtpreis (3 × 99 € = 297 €). Umsatzbeteiligung rechnet trotzdem nur über Evas Stripe-Report.
+-->
+<script>
+if (location.hostname === "reset.evavogel.com") {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','27045961755077839');fbq('track','PageView');
+(function () {
+  var q = new URLSearchParams(location.search);
+  var p = q.get("p") || "full", sid = q.get("session_id") || "";
+  var values = { full: 297, plan: 297, vip: 897, vipPlan: 987 };
+  if (!/^cs_(live|test)_/.test(sid)) return;            // kein Kauf ohne echte Stripe-ID (Direktaufruf, falsch eingerichteter Link)
+  var key = "mc_purchase_" + sid;
+  try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (e) {}
+  var data = { value: values[p] || 297, currency: "EUR", content_name: "voya_holiday_" + p, content_category: "holiday_masterclass" };
+  if (sid.indexOf("cs_test_") === 0) fbq("trackCustom", "PurchaseTest", data, { eventID: sid });
+  else fbq("track", "Purchase", data, { eventID: sid });
+})();
+}
+</script>
+<script src="../mc.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="banner">Payment received · thank you</div>
+
+  <p class="eyebrow">VOYA · from voice to victory</p>
+  <h1 id="h1">Welcome to VOYA. I'm so glad you're here.</h1>
+  <p class="sub">Your payment went through, and Stripe has sent you a receipt by email.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>Watch your inbox</h3>
+      <p>Your access to VOYA comes by email. Not there yet? Check Promotions or Spam, and move my email to your main inbox.</p>
+    </li>
+    <li>
+      <h3>Start with week one</h3>
+      <p>Five short lessons a week, in the app on your phone. You can start over the holidays or in January, there's no time limit.</p>
+    </li>
+    <li>
+      <h3>Hit reply and tell me one thing</h3>
+      <p>When is your next audition? I read every answer myself, and it helps me support you along the way.</p>
+    </li>
+  </ol>
+
+  <p class="note" id="promise" hidden><b>My 30-day promise:</b> If VOYA isn't for you, write me within 30 days of your purchase and you get your money back.</p>
+  <p class="note">Questions about your access or your payment? Just reply to any of my emails.</p>
+
+  <footer>
+    <span class="name">Eva Vogel · International Mezzosoprano</span><br>
+    <a href="https://evavogel.com/impressum" target="_blank" rel="noopener">Impressum</a> ·
+    <a href="https://evavogel.com/legal" target="_blank" rel="noopener">Datenschutz</a><br>
+    © <span id="yr">2026</span> Eva Vogel. All rights reserved.
+  </footer>
+</main>
+<script>
+(function () {
+  var MC = window.MC, p = MC.param("p") || "full";
+  MC.year();
+  // 30-Tage-Versprechen gilt nur für VOYA, nicht für VIP (Jan 09.12.)
+  if (p === "full" || p === "plan") document.getElementById("promise").hidden = false;
+  if (p === "vip" || p === "vipPlan") document.getElementById("h1").textContent = "Welcome to VOYA VIP. I'm so glad you're here.";
+})();
+</script>
+</body>
+</html>
