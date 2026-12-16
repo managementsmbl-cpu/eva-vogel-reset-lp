@@ -1,0 +1,192 @@
+/* Eva Vogel · Holiday Masterclass · Angebotsseite VOYA
+   Baut auf ../mc.css auf (Farben, Playfair, Glas, Papier, Buttons, Countdown, Ticket,
+   .story/.host/.learn/.final). Hier steht nur, was die Angebotsseite zusätzlich braucht.
+   Regel aus mc.css v2: Glas nur über Fotos, auf Creme Papier-Karten. */
+
+[hidden]{display:none!important}
+
+/* ---------- Platzhalter für Eva (gelb, bleibt sichtbar bis bestätigt) ---------- */
+.ph{background:linear-gradient(transparent 6%,#FFE45C 6%,#FFE45C 94%,transparent 94%);color:#2A1F00!important;-webkit-text-fill-color:#2A1F00;
+  padding:0 .16em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.ph{font-weight:600}
+.tag.ph{display:inline-block;margin:0 0 0 .25em;padding:.08em .5em;border-radius:999px;background:#FFE45C;font-family:var(--sans);
+  font-size:.68rem;font-weight:700;letter-spacing:.02em;line-height:1.45;vertical-align:middle;white-space:nowrap}
+.ph-block{margin:1rem 0 0;padding:.8rem 1rem;border-radius:var(--r-md);background:#FFF5BF;border:1.5px dashed #D9B41A;color:#3A2E00;font-size:.84rem;line-height:1.45;font-weight:600}
+.cta .ph{border-radius:4px}
+
+/* ---------- Hero: Foto-Streifen, Glas-Karte mit Preis + Knopf (Handy: erster Bildschirm) ---------- */
+.ohero{position:relative;margin:0 -1rem;padding:0 1rem}
+.ohero-photo{position:relative;margin:0 -1rem;height:clamp(13rem,34svh,19rem);overflow:hidden}
+.ohero-photo picture{display:block;width:100%;height:100%;
+  -webkit-mask:linear-gradient(#000 50%,rgba(0,0,0,.5) 78%,transparent);mask:linear-gradient(#000 50%,rgba(0,0,0,.5) 78%,transparent)}
+.ohero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 22%;animation:heroIn 2.6s cubic-bezier(.2,.7,.2,1) both}
+.ohero-photo::before{content:"";position:absolute;inset:0 0 auto;height:45%;z-index:1;pointer-events:none;background:linear-gradient(rgba(12,6,9,.55),transparent)}
+.ohero-top{position:absolute;left:1rem;right:1rem;top:max(.9rem,env(safe-area-inset-top));z-index:2;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.ohero-top .chip{color:var(--ink);font-size:.62rem;letter-spacing:.09em;white-space:nowrap}
+.offer-card{margin:-4.2rem 0 0;padding:1.2rem 1.1rem 1.15rem}
+.offer-card .eyebrow{margin-bottom:.45rem;font-size:.68rem}
+.offer-card h1{font-size:clamp(1.55rem,6.6vw,2.5rem);margin-bottom:.5rem}
+.offer-card .sub{font-size:.95rem;margin-bottom:.8rem}
+
+/* Preis */
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .55rem;margin:0 0 .75rem}
+.price-label{flex-basis:100%;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bordeaux-lite)}
+.price-now{font-family:var(--serif);font-weight:500;font-size:2.5rem;line-height:1.05;color:var(--bordeaux);font-variant-numeric:lining-nums}
+.price-was{font-size:1.05rem;color:var(--ink-soft);text-decoration-color:rgba(122,36,64,.65)}
+.price-alt{flex-basis:100%;font-size:.9rem;color:var(--ink-soft)}
+.price-alt s{margin-left:.2rem;opacity:.75}
+.alt-link{display:block;margin:.1rem 0 0;padding:.75rem .5rem;min-height:44px;box-sizing:border-box;text-align:center;font-size:.9rem;font-weight:600;color:var(--bordeaux);text-decoration:underline;text-decoration-color:rgba(74,15,34,.35);text-underline-offset:3px}
+.alt-link.on-dark{color:#F3DDC4;text-decoration-color:rgba(243,221,196,.45)}
+.offer-card .cd-label{margin-top:1rem}
+.offer-card .cd{margin-bottom:.4rem}
+.local{margin:.15rem 0 0;text-align:center;font-size:.82rem;color:var(--ink-soft)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 0;margin:.7rem 0 0;padding:0;font-size:.76rem;color:var(--ink-soft)}
+.facts span{position:relative;padding:0 .7rem}
+.facts span+span::before{content:"";position:absolute;left:-.17rem;top:50%;width:.32rem;height:.32rem;transform:translateY(-50%) rotate(45deg);background:var(--gold)}
+.ended .cta{margin-top:.6rem}
+.ended .sub+.sub{margin-top:-.4rem}
+
+/* ---------- Was du bekommst: Stack + Wert-Anker + sechs Wochen ---------- */
+.what{display:grid;gap:1.4rem;max-width:64rem;margin:0 auto}
+.stack-card{padding:.35rem 1.15rem 1.15rem;border-radius:var(--r-lg)}
+.stack{list-style:none;margin:0;padding:0}
+.stack li{position:relative;padding:.95rem 0 .95rem 2.2rem;border-bottom:1px solid rgba(74,15,34,.1);font-size:.93rem;line-height:1.5;color:var(--ink-soft)}
+.stack li::before{content:"";position:absolute;left:0;top:1.02rem;width:1.35rem;height:1.35rem;border-radius:50%;background:linear-gradient(180deg,#8A2C4A,#4A0F22);box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.stack li::after{content:"";position:absolute;left:.49rem;top:1.25rem;width:.36rem;height:.66rem;border:solid #FFF9F4;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stack b{display:block;margin-bottom:.1rem;font-size:1rem;color:var(--ink)}
+.stack li.is-option{background:linear-gradient(90deg,rgba(255,228,92,.18),transparent)}
+.anchor{margin:1rem 0 0;padding:0}
+.anchor div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-top:1px dashed rgba(74,15,34,.18)}
+.anchor dt{font-size:.86rem;color:var(--ink-soft)}
+.anchor dd{margin:0;text-align:right;white-space:nowrap;font-size:.95rem;color:var(--ink-soft)}
+.anchor small{display:block;font-size:.76rem}
+.anchor .now dt{color:var(--ink);font-weight:600}
+.anchor .now dd b{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--bordeaux)}
+.mini-h{margin:0 0 .65rem;font-family:var(--serif);font-weight:500;font-size:1.25rem;text-align:center}
+.weeks{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:0;padding:0;list-style:none}
+.wk{padding:.8rem .85rem .85rem}
+.wk i{display:block;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bordeaux-lite)}
+.wk b{display:block;margin:.05rem 0 .3rem;font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.2;color:var(--ink)}
+.wk span{display:block;font-size:.8rem;line-height:1.4;color:var(--ink-soft)}
+
+/* ---------- Für wen: zum Abhaken (3 von 4) ---------- */
+.fit-wrap{display:grid;gap:1.4rem;max-width:60rem;margin:0 auto}
+.fit{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+.fit label{display:flex;gap:.85rem;align-items:flex-start;padding:.9rem 1rem;cursor:pointer;font-size:.95rem;line-height:1.45;color:var(--ink);transition:box-shadow .2s}
+.fit input{-webkit-appearance:none;appearance:none;flex:none;display:grid;place-items:center;width:1.4rem;height:1.4rem;margin:.02rem 0 0;border-radius:50%;
+  border:1.5px solid rgba(74,15,34,.45);background:#fff;cursor:pointer;transition:background .2s}
+.fit input:checked{border-color:transparent;background:linear-gradient(180deg,#8A2C4A,#4A0F22)}
+.fit input:checked::after{content:"";width:.34rem;height:.64rem;margin-top:-.12rem;border:solid #FFF9F4;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fit input:focus-visible{outline:2px solid var(--bordeaux);outline-offset:2px}
+.fit label:has(input:checked){box-shadow:0 0 0 1.5px var(--bordeaux) inset,0 14px 30px -22px rgba(74,15,34,.7)}
+.fit-out{margin:1rem 0 0;text-align:center;font-family:var(--serif);font-size:1.18rem;line-height:1.35;color:var(--bordeaux)}
+.fit-out.maybe{font-family:var(--sans);font-size:.95rem;color:var(--ink-soft)}
+.fit-note{margin:.6rem 0 0;text-align:center;font-size:.92rem;color:var(--ink-soft)}
+.notfor{margin:1rem 0 0;padding:.95rem 1.05rem;font-size:.9rem;line-height:1.5;color:var(--ink-soft);background:linear-gradient(180deg,#FBF7F1,#F3ECE2)}
+.notfor p{margin:0}
+.notfor p+p{margin-top:.5rem}
+.notfor b{color:var(--ink)}
+.fit-img{display:none;margin:0}
+
+/* ---------- Stimmen (dunkel, Foto mit rotem Vorhang) ---------- */
+.voices{padding-bottom:2.4rem}
+.vqs{display:grid;gap:.8rem;max-width:62rem;margin:0 auto}
+.vq{position:relative;margin:0;padding:1.35rem 1.2rem 1.15rem}
+.vq::before{z-index:0}
+.vq p{position:relative;margin:0;font-family:var(--serif);font-size:1.12rem;line-height:1.48;color:#fff}
+.vq p::before{content:"“";display:block;height:1.3rem;font-size:2.6rem;line-height:1;color:#E4B97F}
+.vq cite{display:block;margin-top:.75rem;font-style:normal;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#EBCDA6}
+
+/* Geschichte: Zitat etwas länger als auf der Anmeldeseite */
+.story .quote cite{line-height:1.45}
+
+/* ---------- Preis-Karte ---------- */
+.join{position:relative;max-width:34rem;margin:0 auto;padding:1.5rem 1.15rem 1.3rem;border-radius:var(--r-lg);text-align:center;
+  box-shadow:0 0 0 1.5px rgba(74,15,34,.22) inset,0 1px 0 #fff inset,0 30px 60px -36px rgba(54,10,24,.6)}
+.join h2{margin-bottom:.55rem}
+.join-lead{margin:0 0 1rem;font-size:.95rem;line-height:1.55;color:var(--ink-soft)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 0 1rem;padding:0;border:0}
+.opt2{position:relative;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.85rem .5rem .8rem;border-radius:var(--r-md);cursor:pointer;
+  background:rgba(255,255,255,.65);box-shadow:0 0 0 1px rgba(74,15,34,.16) inset;transition:box-shadow .2s,background .2s}
+.opt2 input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt2 i{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.opt2 b{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.15;color:var(--bordeaux)}
+.opt2 s{font-size:.8rem;color:var(--ink-soft)}
+.opt2:has(input:checked){background:#fff;box-shadow:0 0 0 2px var(--bordeaux) inset,0 14px 28px -18px rgba(74,15,34,.65)}
+.opt2:has(input:focus-visible){outline:2px solid var(--bordeaux);outline-offset:2px}
+.howbuy{margin:.9rem 0 0;font-size:.86rem;line-height:1.5;color:var(--ink-soft)}
+.join .ph-block{text-align:left}
+
+/* ---------- Geschenk + VIP (Foto mit Glas-Karte, Muster .host aus mc.css) ---------- */
+.host-card h2{margin-bottom:.6rem}
+.host-card .cta{margin-top:.8rem}
+.mini-price{color:var(--ink)!important}
+.mini-price b{font-family:var(--serif);font-weight:500;font-size:1.45rem;color:var(--bordeaux)}
+.every{list-style:none;margin:.1rem 0 .8rem;padding:0}
+.every li{position:relative;padding:.22rem 0 .22rem 1.15rem;font-size:.92rem;color:var(--ink)}
+.every li::before{content:"";position:absolute;left:.1rem;top:.68rem;width:.36rem;height:.36rem;transform:rotate(45deg);background:var(--gold)}
+.vip .host-img img{object-position:50% 30%}
+.host-card .note{margin-top:.6rem}
+
+/* ---------- Fragen (Skript K6, offen statt Akkordeon) ---------- */
+.qas{display:grid;gap:.6rem;max-width:58rem;margin:0 auto;padding:0;list-style:none;counter-reset:qa}
+.qa{position:relative;padding:1.05rem 1.1rem 1.1rem 3.2rem}
+.qa::before{counter-increment:qa;content:counter(qa);position:absolute;left:1rem;top:1.12rem;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#8A2C4A,#4A0F22);color:var(--cream);font-size:.78rem;font-weight:700;box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.qa h3{margin:0 0 .35rem;font-family:var(--serif);font-weight:500;font-size:1.15rem;line-height:1.3;color:var(--ink)}
+.qa p{margin:0;font-size:.93rem;line-height:1.55;color:var(--ink-soft)}
+.still{max-width:36rem;margin:1.1rem auto 0;text-align:center;font-size:.93rem;color:var(--ink-soft)}
+
+/* ---------- Frist-Karte ---------- */
+.ticket-when span:last-child{font-size:.92rem;opacity:.85}
+.ticket-after{margin:.55rem 0 0;font-size:.9rem;line-height:1.5;color:rgba(251,247,242,.85)}
+.on-dark-local{color:rgba(251,247,242,.78)}
+.ticket .cd-label{margin-top:.9rem}
+.ticket-stub .alt-link{margin-top:.2rem}
+
+/* ---------- Footer, Demo, Toast ---------- */
+.ph-legal{display:block;max-width:40rem;margin:.4rem auto;font-size:.74rem;line-height:1.55}
+.demo-badge{display:none}
+.is-demo .demo-badge{display:inline-block;margin-left:.45rem;padding:.06rem .5rem;border-radius:999px;background:#FFE45C;color:#2A1F00;
+  font-family:var(--sans);font-size:.66rem;font-weight:800;letter-spacing:.03em;line-height:1.5;vertical-align:.12em;text-decoration:none;-webkit-text-fill-color:#2A1F00}
+a.is-demo{cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;margin:0;padding:.65rem 1rem;max-width:calc(100% - 2rem);
+  border-radius:999px;background:#2A1F00;color:#FFE45C;font-size:.82rem;font-weight:600;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+
+/* ---------- Nach der Frist ---------- */
+.is-ended .offer-only{display:none!important}
+.is-ended .ohero{min-height:auto}
+.is-ended .dot{display:none}
+
+@media (min-width:640px){
+  .vqs{grid-template-columns:1fr 1fr}
+  .qas{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  /* Hero vollflächig wie die Anmeldeseite: Foto als Bühne, Glas-Karte rechts */
+  .ohero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30rem);gap:3rem;align-items:center;margin:0 calc(50% - 50vw);
+    padding:6rem max(2rem,calc(50vw - 36rem)) 5rem;min-height:min(100svh,54rem);overflow:hidden;isolation:isolate}
+  .ohero-photo{position:absolute;inset:0;z-index:-1;margin:0;height:auto;background:#120A0D}
+  .ohero-photo picture{-webkit-mask:none;mask:none}
+  .ohero-photo img{object-position:36% 38%}
+  .ohero-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(12,6,9,0) 35%,rgba(12,6,9,.32) 100%),linear-gradient(180deg,transparent 72%,rgba(247,244,238,.6) 92%,var(--cream) 100%)}
+  .ohero-top{left:max(2rem,calc(50vw - 36rem));right:max(2rem,calc(50vw - 36rem));top:1.8rem}
+  .ohero-top .chip{font-size:.7rem}
+  .offer-card{grid-column:2;margin:0;padding:1.9rem 1.8rem 1.6rem;background:linear-gradient(140deg,rgba(255,252,248,.86),rgba(255,250,245,.64))}
+  .offer-card .eyebrow{font-size:.74rem}
+  .price-now{font-size:3rem}
+  .what{grid-template-columns:1.15fr 1fr;align-items:start}
+  .weeks{grid-template-columns:1fr 1fr}
+  .fit-wrap{grid-template-columns:1.3fr .8fr;align-items:center}
+  .fit-img{display:block;aspect-ratio:3/4.2;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 26px 50px -26px rgba(12,4,8,.6)}
+  .fit-img picture{display:block;width:100%;height:100%}
+  .fit-img img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .voices{padding-top:4rem;padding-bottom:4rem}
+  .join{padding:2rem 2rem 1.7rem}
+  .host.flip{grid-template-columns:1fr 1.1fr}
+  .host.flip .host-img{order:2}
+  .host.flip .host-card{margin:0 -3rem 0 0;z-index:1}
+  .qas{gap:.8rem}
+}
+@media (prefers-reduced-motion:reduce){.ohero-photo img{animation:none!important}}
