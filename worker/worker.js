@@ -103,18 +103,28 @@ export default {
 
     try {
       // ---- 1) Subscriber anlegen bzw. aktualisieren (Flodesk macht Upsert) ----
-      const create = await fetch(`${FLODESK_API}/subscribers`, {
+      // Custom Fields nur senden, wenn sie in Flodesk existieren, sonst lehnt die API sie ab.
+      const baseFields = phoneFields(body.kind === "masterclass" && phoneOk ? phone : "", env).custom_fields || {};
+      // Herkunft der Masterclass-Anmeldung (Jan 18.12.): Feld MC_SOURCE_FIELD (z. B. „mcsource“).
+      // Lehnt Flodesk das Feld ab, wird ohne Herkunft wiederholt: Die Anmeldung darf daran nie scheitern.
+      const source = body.kind === "masterclass" ? String(body.source || "").replace(/[^\w\-.:\/]/g, "").slice(0, 120) : "";
+      const withSource = source && env.MC_SOURCE_FIELD ? { ...baseFields, [env.MC_SOURCE_FIELD]: source } : null;
+      const subscriberBody = (cf) => JSON.stringify({
+        email,
+        first_name: firstName,
+        ...(Object.keys(cf).length ? { custom_fields: cf } : {}),
+      });
+
+      let create = await fetch(`${FLODESK_API}/subscribers`, {
         method: "POST",
         headers,
-        body: JSON.stringify({
-          email,
-          first_name: firstName,
-          // Optionale Zusatzfelder — nur senden, wenn sie in Flodesk als
-          // Custom Field existieren, sonst lehnt die API sie ab:
-          // custom_fields: { source: "reset-landing" },
-          ...phoneFields(body.kind === "masterclass" && phoneOk ? phone : "", env),
-        }),
+        body: subscriberBody(withSource || baseFields),
       });
+
+      if (!create.ok && withSource && create.status >= 400 && create.status < 500) {
+        console.log("flodesk/subscribers mit Herkunft abgelehnt", create.status, await safeText(create));
+        create = await fetch(`${FLODESK_API}/subscribers`, { method: "POST", headers, body: subscriberBody(baseFields) });
+      }
 
       if (!create.ok) {
         const detail = await safeText(create);
@@ -131,6 +141,15 @@ export default {
       if (!subscriberId) {
         console.log("flodesk/subscribers ohne id", JSON.stringify(created).slice(0, 300));
         return json({ ok: true, warning: "no_subscriber_id" }, 200, cors);
+      }
+
+      // Bestandsabonnent (stand schon vor dieser Anmeldung auf Evas Liste, bekommt ihre Briefe mit
+      // Angeboten ohnehin): nicht ins Minus-Segment „MC No offers“, sonst fehlen F2–F5 genau den
+      // Warmen (Fund Mail-Prüfung 15.12.). Ohne created_at bleibt alles wie bisher.
+      if (body.kind === "masterclass" && env.MC_NO_OFFERS_SEGMENT_ID) {
+        const since = Date.parse(created.created_at || "");
+        const existing = Number.isFinite(since) && Date.now() - since > 60 * 60 * 1000 && created.status === "active";
+        if (existing) segmentIds = segmentIds.filter((id) => id !== String(env.MC_NO_OFFERS_SEGMENT_ID).trim());
       }
 
       // ---- 2) Segmente zuweisen --------------------------------------------

@@ -222,6 +222,25 @@ fbq('init','27045961755077839');fbq('track','PageView');
       btnTxt = btn.textContent, busy = false;
   MC.year();
 
+  /* Herkunft der Anmeldung (Jan 18.12.): beim ersten Aufruf merken, mit der Anmeldung an den Worker,
+     der sie in Flodesk ins Feld „mcsource“ schreibt. UTM aus dem Link (Anzeigen, Mails mit UTM),
+     sonst Instagram-/Facebook-App oder Verweis-Seite, sonst „direkt“. Keine Personendaten. */
+  function mcSource(){
+    try { var kept = sessionStorage.getItem("mc_src"); if (kept) return kept; } catch(err){}
+    var q = new URLSearchParams(location.search), parts = [], src, ua = navigator.userAgent || "", ref = "";
+    ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){ var v = q.get(k); if (v) parts.push(v); });
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch(err){}
+    if (parts.length) src = parts.join("/");
+    else if (/Instagram/i.test(ua)) src = "instagram-app";
+    else if (/FBAN|FBAV|FB_IAB/.test(ua)) src = "facebook-app";
+    else if (ref && ref !== location.hostname) src = "ref:" + ref;
+    else src = "direkt";
+    src = src.replace(/[^\w\-.:\/]/g, "").slice(0, 120);
+    try { sessionStorage.setItem("mc_src", src); } catch(err){}
+    return src;
+  }
+  var source = mcSource();
+
   /* WhatsApp-Feld nur, wenn MC.whatsapp = true (Entscheidung B4) */
   if (!MC.whatsapp) {
     phone.value = ""; phoneOk.checked = false;
@@ -330,7 +349,7 @@ fbq('init','27045961755077839');fbq('track','PageView');
     if (ph && !phoneOk.checked){ phoneOk.focus(); return show("Please tick the box under your number, or leave the number empty."); }
     if (hp) return;
 
-    var payload = {kind:"masterclass", session:sel.value, first_name:n, email:m, website:hp, news_ok:!!(newsOk && newsOk.checked)};
+    var payload = {kind:"masterclass", session:sel.value, first_name:n, email:m, website:hp, news_ok:!!(newsOk && newsOk.checked), source:source};
     if (ph) { payload.phone = ph; payload.phone_ok = true; }
     try { sessionStorage.setItem("mc_name", n); } catch(err){}
     var nextUrl = "in/?s=" + sel.value + "&reg=1";

@@ -41,6 +41,10 @@ MC_NO_OFFERS_SEGMENT_ID = "6b2097ed7f70394603722853"
 # Audience -> Custom fields). Leer = Nummer wird verworfen, Anmeldung läuft normal.
 MC_PHONE_FIELD = "mcphone"
 MC_PHONE_CONSENT_FIELD = "mcconsent"
+# Herkunft der Anmeldung (Jan 18.12.): Key des Flodesk-Custom-Fields „MC Quelle“ (Audience -> Custom fields).
+# Leer = Herkunft wird nicht gespeichert, Anmeldung läuft normal. Anmeldungen per 1-Klick-Button in Mails
+# laufen nicht über den Worker und haben deshalb kein mcsource (leer = Mail-1-Klick).
+MC_SOURCE_FIELD = "mcsource"
 
 # Komma-Liste der Origins, die posten duerfen. Leer lassen = alle erlaubt.
 # Bewusst nur https: Auf http wuerde das Formular unverschluesselt uebertragen.
