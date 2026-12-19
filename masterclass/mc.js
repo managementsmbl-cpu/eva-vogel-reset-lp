@@ -45,7 +45,7 @@ window.MC = {
 
   offerFromMin: 30,                       // ab dieser Minute zeigt die Raum-Seite den Angebots-Button auch während des Termins
   roomOpensMin: 15,                       // so viele Minuten vor Start erscheint der Raum-Button
-  replayUrl:   "",                        // Replay (gleicher Raum oder eigener Link), leer = ausgeblendet
+  replayUrl:   "https://evavogel-masterclass.webinargeek.com/holiday-masterclass-with-eva-vogel-2/join/irbclp7y",                        // Replay (gleicher Raum oder eigener Link), leer = ausgeblendet
 
   /* Freiwilliges WhatsApp-Feld im Formular (Entscheidung B4, Check 10.12.): aus, solange die
      Flodesk-Felder MC_PHONE_FIELD/MC_PHONE_CONSENT_FIELD fehlen (sonst verwirft der Worker die Nummer,
