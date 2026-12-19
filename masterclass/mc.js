@@ -16,22 +16,22 @@ window.MC = {
      day = Gruppe für die Terminwahl, time = Berliner Uhrzeit für die Anzeige. */
   sessions: {
     // So 20.12. 19:00 Berlin = 13:00 New York = 10:00 Los Angeles
-    sun:   { id: "sun",   label: "Sunday, December 20",  start: "2026-12-20T18:00:00Z", minutes: 40,
-             day: "Sunday, December 20",  time: "7 pm",  chat: true,  room: "" },
+    sun:   { id: "sun",   label: "Sunday, December 20",  start: "2026-12-20T18:00:00Z", minutes: 50,
+             day: "Sunday, December 20",  time: "7 pm",  chat: true,  room: "https://evavogel-masterclass.webinargeek.com/holiday-masterclass-with-eva-vogel/join/pccwdzmo" },
     // Mo 21.12. 12:00 / 17:00 / 20:00 Berlin
     mon12: { id: "mon12", label: "Monday, December 21",  start: "2026-12-21T11:00:00Z", minutes: 40,
-             day: "Monday, December 21",  time: "12 pm", chat: false, room: "" },
+             day: "Monday, December 21",  time: "12 pm", chat: false, room: "https://evavogel-masterclass.webinargeek.com/holiday-masterclass-with-eva-vogel-1/join/nb1xplwv" },
     mon17: { id: "mon17", label: "Monday, December 21",  start: "2026-12-21T16:00:00Z", minutes: 40,
-             day: "Monday, December 21",  time: "5 pm",  chat: false, room: "" },
-    mon:   { id: "mon",   label: "Monday, December 21",  start: "2026-12-21T19:00:00Z", minutes: 40,
-             day: "Monday, December 21",  time: "8 pm",  chat: true,  room: "" },
+             day: "Monday, December 21",  time: "5 pm",  chat: false, room: "https://evavogel-masterclass.webinargeek.com/holiday-masterclass-with-eva-vogel-1/join/nb1xplwv" },
+    mon:   { id: "mon",   label: "Monday, December 21",  start: "2026-12-21T19:00:00Z", minutes: 50,
+             day: "Monday, December 21",  time: "8 pm",  chat: true,  room: "https://evavogel-masterclass.webinargeek.com/holiday-masterclass-with-eva-vogel/join/pccwdzmo" },
     // Di 22.12. 12:00 / 17:00 / 20:00 Berlin
     tue12: { id: "tue12", label: "Tuesday, December 22", start: "2026-12-22T11:00:00Z", minutes: 40,
-             day: "Tuesday, December 22", time: "12 pm", chat: false, room: "" },
+             day: "Tuesday, December 22", time: "12 pm", chat: false, room: "https://evavogel-masterclass.webinargeek.com/holiday-masterclass-with-eva-vogel-1/join/nb1xplwv" },
     tue17: { id: "tue17", label: "Tuesday, December 22", start: "2026-12-22T16:00:00Z", minutes: 40,
-             day: "Tuesday, December 22", time: "5 pm",  chat: false, room: "" },
+             day: "Tuesday, December 22", time: "5 pm",  chat: false, room: "https://evavogel-masterclass.webinargeek.com/holiday-masterclass-with-eva-vogel-1/join/nb1xplwv" },
     tue20: { id: "tue20", label: "Tuesday, December 22", start: "2026-12-22T19:00:00Z", minutes: 40,
-             day: "Tuesday, December 22", time: "8 pm",  chat: false, room: "" }
+             day: "Tuesday, December 22", time: "8 pm",  chat: false, room: "https://evavogel-masterclass.webinargeek.com/holiday-masterclass-with-eva-vogel-1/join/nb1xplwv" }
   },
   // room: Raum-Link je Termin (WebinarGeek oder YouTube-Premiere), leer = gemeinsamer Link `room` unten
 
