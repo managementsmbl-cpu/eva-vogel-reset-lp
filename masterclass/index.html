@@ -64,12 +64,14 @@ fbq('init','27045961755077839');fbq('track','PageView');
         <label class="sr" for="phone">Phone or WhatsApp (optional)</label>
         <input class="field" id="phone" name="phone" type="tel" placeholder="Phone or WhatsApp (optional)" autocomplete="tel" inputmode="tel">
         <label class="phone-ok" id="phoneOkRow" hidden><input type="checkbox" id="phoneOk" name="phone_ok"> <span>Yes, Eva or her team may call or message me on this number about the masterclass and her programs. You can say stop anytime.</span></label>
-        <label class="news-ok"><input type="checkbox" id="newsOk" name="news_ok"> <span>Also send me Eva's letters with tips and offers, like the holiday price after the masterclass. Unsubscribe anytime.</span></label>
+        <!-- 19.12.: Tausch offen benannt (Platz gegen Masterclass-Mails inkl. Angebot bis 23.12.). Evas Briefe danach bleiben freiwillig. -->
+        <p class="deal">Your seat is free. In return, Eva emails you your link, your reminders and her holiday offer for VOYA, until December 23. Unsubscribe anytime.</p>
+        <label class="news-ok"><input type="checkbox" id="newsOk" name="news_ok"> <span>I'd also like Eva's letters after that, with audition tips and offers.</span></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <button class="cta" id="submit" type="submit">Save my free seat</button>
         <p class="msg" id="msg" role="status" aria-live="polite" hidden></p>
-        <p class="consent">We'll email you your link and reminders for the time you picked. <a href="https://evavogel.com/legal" target="_blank" rel="noopener">Privacy&nbsp;Policy</a></p>
+        <p class="consent"><a href="https://evavogel.com/legal" target="_blank" rel="noopener">Privacy&nbsp;Policy</a></p>
       </form>
     </section>
   </header>
@@ -349,7 +351,11 @@ fbq('init','27045961755077839');fbq('track','PageView');
     if (ph && !phoneOk.checked){ phoneOk.focus(); return show("Please tick the box under your number, or leave the number empty."); }
     if (hp) return;
 
-    var payload = {kind:"masterclass", session:sel.value, first_name:n, email:m, website:hp, news_ok:!!(newsOk && newsOk.checked), source:source};
+    var payload = {kind:"masterclass", session:sel.value, first_name:n, email:m, website:hp, 
+      // news_ok steuert im Worker nur „MC No offers“. Seit 19.12. stimmt jeder mit der Anmeldung den Angebots-Mails
+      // bis 23.12. zu (Text .deal über dem Button), also immer true. Der freiwillige Haken für Evas Briefe danach
+      // landet als Endung „/letters“ im Herkunftsfeld mcsource.
+      news_ok:true, source:source.slice(0,110) + (newsOk && newsOk.checked ? "/letters" : "")};
     if (ph) { payload.phone = ph; payload.phone_ok = true; }
     try { sessionStorage.setItem("mc_name", n); } catch(err){}
     var nextUrl = "in/?s=" + sel.value + "&reg=1";
