@@ -55,7 +55,8 @@
                                  : "Questions? Reply to my email afterwards, I read every one myself.";
   var start = MC.startOf(s).getTime(), end = MC.endOf(s).getTime(),
       opens = start - MC.roomOpensMin * 60000, deadline = new Date(MC.deadline).getTime(),
-      offerAt = start + MC.offerFromMin * 60000;
+      offerAt = start + MC.offerFromMin * 60000,
+      enterAt = start - 5 * 60000 + 2000;   // WebinarGeek laesst 5 Min. vorher rein, ab dann automatisch weiterleiten
 
   function btn(href, text){ return href
       ? '<a class="cta" href="' + href + '">' + text + '</a>'
@@ -90,7 +91,11 @@
         btn(room, MC.fallbackUrl ? "Watch the masterclass" : "Enter the masterclass room") + offer +
         (room && now >= start && !MC.fallbackUrl ? '<p class="note" style="text-align:center">No picture or sound? Reload this page and click the button again.</p>' : "");
       $("tips").hidden = false;
-      timer = setTimeout(render, Math.max(1000, (now < offerAt ? offerAt : end) - now));
+      // Ab 5 Min. vor Start bis zum Angebots-Knopf: ohne Klick direkt in den Raum. Knopf bleibt als Ersatz stehen.
+      if (room && !MC.fallbackUrl && now >= enterAt && now < offerAt) {
+        setTimeout(function(){ location.replace(room); }, 600);
+      }
+      timer = setTimeout(render, Math.max(1000, (now < enterAt ? enterAt : now < offerAt ? offerAt : end) - now));
     } else if (now < deadline) {
       $("eyebrow").textContent = "Replay";
       $("h1").textContent = "Missed it, or want to watch again?";
