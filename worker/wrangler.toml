@@ -30,9 +30,9 @@ FLODESK_WORKFLOW_IDS = "69d170d62b1eab093cf9aac4"
 # MC_SEGMENTS  = '{"sun":"<MC Sun 20 19h>","mon12":"<MC Mon 21 12h>","mon17":"<MC Mon 21 17h>","mon":"<MC Mon 21 20h>","tue12":"<MC Tue 22 12h>","tue17":"<MC Tue 22 17h>","tue20":"<MC Tue 22 20h>"}'
 # MC_WORKFLOWS = '{"sun":"<MC Confirm sun>","mon12":"<MC Confirm mon12>","mon17":"<MC Confirm mon17>","mon":"<MC Confirm mon>","tue12":"<MC Confirm tue12>","tue17":"<MC Confirm tue17>","tue20":"<MC Confirm tue20>"}'
 # MC_EXTRA_SEGMENT_IDS = "<Segment MC all registrants>"
-MC_SEGMENTS = '{"sun":"6b2097955ac9bb8a8c0f1587","mon12":"6b2097a8c1e3fabc8bb6cad8","mon17":"6b2097ac1a81389f91470008","mon":"6b2097af2580d7386147b696","tue12":"6b2097c3a4602d6b3ecad241","tue17":"6b2097c69e1427aab5534d75","tue20":"6b2097ca9e1427aab5534d76"}'
-# Workflows „MC Confirm <termin>“ (15.12. angelegt). Laufen erst, wenn Eva (Admin) sie in Flodesk veröffentlicht.
-MC_WORKFLOWS = '{"sun":"6b2098526c6f9c48449d1fc2","mon12":"6b209a0bc1e3fabc8bb6caf8","mon17":"6b209a2175c4b2e8d628a378","mon":"6b209a2675c4b2e8d628a37a","tue12":"6b209a2ac1e3fabc8bb6cafc","tue17":"6b209a2ec1e3fabc8bb6cafe","tue20":"6b209a32c1e3fabc8bb6cb01"}'
+MC_SEGMENTS = '{"sun":"6b2097955ac9bb8a8c0f1587","mon12":"6b2097a8c1e3fabc8bb6cad8","mon17":"6b2097ac1a81389f91470008","mon":"6b2097af2580d7386147b696","tue12":"6b2097c3a4602d6b3ecad241","tue17":"6b2097c69e1427aab5534d75","tue20":"6b2097ca9e1427aab5534d76","wed":"6b29134045dd7d7d2ae4ccbd"}'
+# Workflows „MC Confirm <termin>“ (15.12. angelegt, wed am 21.12.: Segment „MC Wed 23 17h“, Workflow „MC Confirm wed“). Laufen erst, wenn Eva (Admin) sie in Flodesk veröffentlicht.
+MC_WORKFLOWS = '{"sun":"6b2098526c6f9c48449d1fc2","mon12":"6b209a0bc1e3fabc8bb6caf8","mon17":"6b209a2175c4b2e8d628a378","mon":"6b209a2675c4b2e8d628a37a","tue12":"6b209a2ac1e3fabc8bb6cafc","tue17":"6b209a2ec1e3fabc8bb6cafe","tue20":"6b209a32c1e3fabc8bb6cb01","wed":"6b291382a65c4d6a98bb10dd"}'
 MC_EXTRA_SEGMENT_IDS = "6b2097cd3d4bd343f229bc02"
 # Segment „MC No offers“: bekommt jeder OHNE Haken bei „Also send me Eva's letters …“ (eigene
 # Werbe-Einwilligung, Entscheidung 15.12.). F2–F5 schließen dieses Segment aus. Leer = Haken wird ignoriert.
