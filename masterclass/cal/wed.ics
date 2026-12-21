@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:holiday-masterclass-wed-20261223@reset.evavogel.com
-DTSTAMP:20261221T115234Z
+DTSTAMP:20261221T135927Z
 DTSTART:20261223T160000Z
 DTEND:20261223T165000Z
 SUMMARY:The Audition Nerves Masterclass (free\, with Eva Vogel)
 DESCRIPTION:Free holiday masterclass with Eva Vogel (recorded\, about 35 mi
- nutes). Questions? Just reply to Eva's email\, she reads every one herself
- .\n\nJoin here: https://reset.evavogel.com/masterclass/live/?s=wed
+ nutes). Eva is in the chat during this session to answer your questions.\n
+ \nJoin here: https://reset.evavogel.com/masterclass/live/?s=wed
 LOCATION:https://reset.evavogel.com/masterclass/live/?s=wed
 URL:https://reset.evavogel.com/masterclass/live/?s=wed
 BEGIN:VALARM
